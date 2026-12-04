@@ -1,0 +1,55 @@
+{
+  "models": {
+    "sheen_cloth.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenCloth/glTF-Binary/SheenCloth.glb",
+      "bytes": 4176712,
+      "status": "cached"
+    },
+    "sneaker.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb",
+      "bytes": 7833592,
+      "status": "cached"
+    },
+    "sunglasses.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb",
+      "bytes": 371188,
+      "status": "cached"
+    },
+    "watch.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ChronographWatch/glTF-Binary/ChronographWatch.glb",
+      "bytes": 7446368,
+      "status": "cached"
+    },
+    "chair.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenChair/glTF-Binary/SheenChair.glb",
+      "bytes": 4125648,
+      "status": "cached"
+    },
+    "sofa.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenWoodLeatherSofa/glTF-Binary/SheenWoodLeatherSofa.glb",
+      "bytes": 10107912,
+      "status": "cached"
+    },
+    "lamp.glb": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/StainedGlassLamp/glTF-Binary/StainedGlassLamp.glb",
+      "bytes": 11084464,
+      "status": "cached"
+    },
+    "phone.glb": {
+      "url": "https://cdn.mint.gg/owned-artifacts/c518199457892fb72669b4d09e6f72cbb579d3cec97dff3c363deb8ef4bee726",
+      "bytes": 1344524,
+      "status": "catalog:mintdotgg"
+    },
+    "shirt.glb": {
+      "url": "https://raw.githubusercontent.com/ToxSam/cc0-models-Polygonal-Mind/main/projects/medieval-fair/Pants.glb",
+      "bytes": 347040,
+      "status": "catalog:toxsam"
+    },
+    "clothes2.glb": {
+      "url": "https://cdn.mint.gg/owned-artifacts/7dd98103ed53526e9adbd14ff8f1a6d8307e40b52451f5f052411b30f02f6883",
+      "bytes": 2713144,
+      "status": "catalog:mintdotgg"
+    }
+  },
+  "phone_source": "catalog:mintdotgg"
+}

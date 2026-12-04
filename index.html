@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>LAUNDRY RUSH: LOST PHONE</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-card">
+      <h1 class="loading-title">LAUNDRY RUSH: LOST PHONE</h1>
+      <p class="loading-sub">Loading PBR .glb 3D assets &amp; studio environment lighting…</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+      <p id="loading-detail" class="loading-detail">Initializing WebGL2 renderer…</p>
+    </div>
+  </div>
+
+  <!-- Main Landscape HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-group">
+        <div class="pill brand-pill">LAUNDRY RUSH</div>
+        <div class="pill">
+          <span class="stat-label">Round</span>
+          <span id="hud-round" class="stat-value">1</span>
+        </div>
+        <div class="pill">
+          <span class="stat-label">Pile</span>
+          <span id="hud-pile" class="stat-value">84</span>
+        </div>
+        <div class="pill">
+          <span class="stat-label">Cash</span>
+          <span id="hud-cash" class="stat-value cash-value">$0.00</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="pill signal-meter-pill">
+          <div class="signal-header">
+            <span>SIGNAL PROXIMITY</span>
+            <span id="signal-pct">0%</span>
+          </div>
+          <div class="signal-bar-track">
+            <div id="signal-bar" class="signal-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <button id="btn-vault" class="hud-btn" type="button">
+          <span>📱 Vault</span>
+          <span id="vault-count" class="badge-count">0</span>
+        </button>
+        <button id="btn-settings" class="hud-btn" type="button" title="Settings & Custom .glb">⚙️</button>
+        <button id="btn-mute" class="hud-btn" type="button" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <div id="center-banner" class="center-banner hidden">
+      📱 Phone Uncovered! Tap it to recover!
+    </div>
+
+    <div class="hud-bottom">
+      <!-- Compact Landscape Automation & Tools Dock -->
+      <div class="automation-dock">
+        <div id="tool-tongs" class="dock-item active-tool">
+          <div class="dock-head">
+            <span>🧤 Grabber Tongs</span>
+            <span id="lvl-tongs" class="dock-lvl">Lv 1</span>
+          </div>
+          <div id="sub-tongs" class="dock-sub">Radius 1.0x</div>
+          <div class="dock-actions">
+            <button id="buy-tongs" class="mini-btn" type="button">Upgrade $1.50</button>
+          </div>
+        </div>
+
+        <div id="tool-blower" class="dock-item">
+          <div class="dock-head">
+            <span>💨 Hairdryer</span>
+            <span id="lvl-blower" class="dock-lvl">Locked</span>
+          </div>
+          <div id="sub-blower" class="dock-sub">Hold to blast pile</div>
+          <div class="dock-actions">
+            <button id="buy-blower" class="mini-btn" type="button">Buy $3.00</button>
+            <button id="hold-blower" class="mini-btn secondary hidden" type="button">Hold Air</button>
+          </div>
+        </div>
+
+        <div id="tool-sorter" class="dock-item">
+          <div class="dock-head">
+            <span>⚙️ Auto-Sorter</span>
+            <span id="lvl-sorter" class="dock-lvl">Locked</span>
+          </div>
+          <div id="sub-sorter" class="dock-sub">Conveyor + Cash</div>
+          <div class="dock-actions">
+            <button id="buy-sorter" class="mini-btn" type="button">Buy $6.00</button>
+          </div>
+        </div>
+
+        <div id="tool-drone" class="dock-item">
+          <div class="dock-head">
+            <span>🛸 Laundry Drone</span>
+            <span id="lvl-drone" class="dock-lvl">Locked</span>
+          </div>
+          <div id="sub-drone" class="dock-sub">Auto-clears clothes</div>
+          <div class="dock-actions">
+            <button id="buy-drone" class="mini-btn" type="button">Buy $10.00</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right Find My Phone Signal Detector + signature -->
+      <div class="detector-wrap">
+        <button id="btn-detector" class="detector-btn" type="button">
+          <span class="detector-ring">
+            <svg viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="14"></circle>
+              <circle id="detector-ring-fg" class="ring-fg" cx="18" cy="18" r="14"></circle>
+            </svg>
+            <span class="detector-icon">📡</span>
+          </span>
+          <span class="detector-text">
+            <strong>Find My Phone</strong>
+            <small id="detector-status">Ready (5s)</small>
+          </span>
+        </button>
+        <div class="signature">created. naimish.dev</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Overlay -->
+  <div id="victory-modal" class="modal-backdrop hidden">
+    <div class="victory-card">
+      <div id="victory-badge" class="victory-badge">COMMON</div>
+      <h2 id="victory-title">Phone Recovered!</h2>
+      <p id="victory-desc">Added to your 3D Phone Vault (+$2.50)</p>
+      <div class="victory-actions">
+        <button id="btn-victory-vault" class="hud-btn" type="button">Inspect in 3D Vault</button>
+        <button id="btn-next-round" class="primary-btn" type="button">Next Round</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Interactive Phone Vault Modal -->
+  <div id="vault-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>3D Interactive Phone Vault</h2>
+        <button id="vault-close" class="close-btn" type="button">✕</button>
+      </div>
+      <div class="vault-body">
+        <div class="vault-stage">
+          <canvas id="vault-canvas"></canvas>
+          <div class="vault-caption">
+            <h3 id="vault-title">Vault Preview</h3>
+            <p id="vault-meta">Drag to spin 360°</p>
+          </div>
+        </div>
+        <div id="vault-list" class="vault-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Custom .glb Import Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2>Settings &amp; Custom .glb Importer</h2>
+        <button id="settings-close" class="close-btn" type="button">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-block">
+          <h4>Import Custom Phone / Cloth .glb</h4>
+          <p>Load any local <code>.glb</code> 3D model directly from your device into the game immediately.</p>
+          <div class="file-row">
+            <label class="file-label">
+              📱 Import Custom Phone .glb
+              <input id="import-phone-glb" type="file" accept=".glb" />
+            </label>
+            <label class="file-label">
+              👕 Import Custom Cloth .glb
+              <input id="import-cloth-glb" type="file" accept=".glb" />
+            </label>
+          </div>
+          <p id="import-status"></p>
+        </div>
+
+        <div class="setting-block">
+          <h4>Game Controls</h4>
+          <p>Swipe/drag across the mound to fling clothes. Hold <strong>Hairdryer</strong> button or toggle blower mode to blast clothes away. Tap uncovered coins &amp; phone!</p>
+          <div class="file-row">
+            <button id="btn-reshuffle" class="hud-btn" type="button">🔄 Reshuffle Pile</button>
+            <button id="btn-reset-save" class="hud-btn" type="button">🗑️ Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <h4>Loaded PBR .glb Assets</h4>
+          <div id="manifest-list" class="manifest-list">Loading manifest…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
